@@ -1,0 +1,95 @@
+### LS / Navigation
+alias ll='ls -lah --color=auto'
+alias la='ls -A --color=auto'
+alias l='ls -CF --color=auto'
+
+### Privilege Escalation (Keep, but normalize)
+alias _='sudo'
+alias _i='sudo -i'
+alias please='sudo'
+alias fucking='sudo'
+
+### Tar / Archive Safety
+alias tarnow='tar -C . -acf'
+alias untar='tar -xvf'
+
+### wget Override — FIXED
+alias wget='wget -c --show-progress'
+
+### Process & Resource Usage
+alias psmem='ps aux --sort=-%mem'
+alias psmem10='ps aux --sort=-%mem | head -10'
+alias psa='ps auxf'
+alias psg='ps aux | grep -i --color=auto'
+
+### System Resources
+alias mem='free -h'
+alias cpu='lscpu'
+alias disk='df -hT --exclude-type=tmpfs --exclude-type=devtmpfs'
+
+### top Enhancements
+alias topc='top -o %CPU'
+alias topm='top -o %MEM'
+
+### Networking
+alias ports='ss -tulpen'
+alias listen='ss -lntup'
+alias conns='ss -antp'
+alias ipr='ip route'
+
+### IP & External
+alias ip4='ip -4 a'
+alias ip6='ip -6 a'
+alias myip='curl -fsS ifconfig.me'
+
+### Logs & Journals
+alias tailf='tail -F'
+alias t10='tail -n 100'
+alias t50='tail -n 500'
+alias jctl='journalctl -xe --no-pager'
+alias jctlf='journalctl -f'
+
+### Search & History
+alias grep='grep --color=auto'
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias h='history'
+alias hg='history | grep -i'
+
+## High-Value Additional Aliases (Security-Focused)
+alias nmapf='nmap -sC -sV -Pn -T4'
+alias nmapa='nmap -A -Pn -T4'
+alias nmapu='nmap -sU -Pn'
+alias httpdump='tcpdump -i any -nn -s0 -A port 80 or port 443'
+alias dnssniff='tcpdump -i any port 53'
+alias webserv='python3 -m http.server 8000'
+alias revshell='nc -lvnp'
+
+## Blue Team / SOC / DFIR
+alias psnet='ps auxf | grep -E "ssh|nc|curl|wget|python|perl"'
+alias suspect='ss -antp | grep -E "ESTAB|LISTEN"'
+alias authlog='journalctl _COMM=sshd'
+alias faillog='journalctl -u ssh --since today'
+alias hashes='sha256sum'
+alias stringsf='strings -a -n 6'
+
+## DFIR / Incident Response
+alias mountro='mount -o ro,noload'
+alias mounts='findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS'
+alias lsofnet='lsof -i -P -n'
+alias lsofdel='lsof | grep deleted'
+alias timeline='journalctl --since "24 hours ago"'
+
+## Malware / Binary / Research
+alias elfinfo='readelf -a'
+alias binsym='nm -D'
+alias binstr='strings -a'
+alias checksec='checksec --file'
+alias filedeep='file -k'
+
+## Ops / Safety / Quality-of-Life
+alias cls='clear'
+alias path='echo -e ${PATH//:/\\n}'
+alias now='date +"%Y-%m-%d %H:%M:%S"'
+alias pleasefix='sudo apt --fix-broken install'
+alias updateall='sudo apt update && sudo apt full-upgrade -y'
